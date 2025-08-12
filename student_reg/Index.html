@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Registration Form</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</head>
+<body>
+
+<div class="container">
+  <div class="form-container">
+    <form id="form" autocomplete="off" data-edit-id="">
+      <h2>Student Registration</h2>
+
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" />
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" />
+
+      <label for="dob">Date of Birth:</label>
+      <input type="text" id="dob" name="dob" placeholder="Select Date of Birth" readonly />
+
+      <label for="age">Age:</label>
+      <input type="number" id="age" name="age" readonly />
+
+      <label>Gender:</label>
+      <div class="gender-options">
+        <label><input type="radio" name="gender" value="male" /> Male</label>
+        <label><input type="radio" name="gender" value="female" /> Female</label>
+        <label><input type="radio" name="gender" value="other" /> Other</label>
+      </div>
+
+      <label for="phone">Phone:</label>
+      <input type="text" id="phone" name="phone" maxlength="10" />
+
+      <label for="address">Address:</label>
+      <textarea id="address" name="address"></textarea>
+
+      <label for="state">State:</label>
+      <input type="text" id="state" name="state" />
+
+      <label for="district">District:</label>
+      <input type="text" id="district" name="district" />
+
+      <label for="place">Place:</label>
+      <input type="text" id="place" name="place" />
+
+      <label for="course">Course:</label>
+      <select id="course" name="course">
+        <option value="">Select a course</option>
+        <option value="BCA">BCA</option>
+        <option value="BSC Computer science">BSC Computer Science</option>
+        <option value="BBA">BBA</option>
+        <option value="B.com general">B.com general</option>
+        <option value="AI department">AI department</option>
+      </select>
+
+      <label class="terms-label">
+        <input type="checkbox" id="terms" /> I agree to the Terms and Conditions
+      </label>
+
+      <div class="form-buttons">
+        <button type="submit" id="submitBtn" disabled>Register</button>
+        <button type="button" id="viewBtn" class="hidden">View Students</button>
+        <!-- <button type="button" id="cancelEditBtn" class="hidden">Cancel Edit</button> -->
+      </div>
+    </form>
+  </div>
+
+  <!-- Student List -->
+  <div class="list-container" id="listContainer" style="display:none;">
+    <h2>Registered Students</h2>
+    <div class="table-controls">
+      <input type="text" id="searchBox" placeholder="Search by name or course" />
+      <button id="refreshBtn">Refresh</button>
+      <button id="hideListBtn">Hide List</button>
+    </div>
+
+    <div class="table-wrap">
+      <table id="studentsTable">
+        <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>DOB</th><th>Age</th><th>Gender</th><th>Phone</th>
+            <th>Address</th><th>State</th><th>District</th><th>Place</th><th>Course</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="studentTableBody">
+          <!-- Example row -->
+          <tr>
+            <td>1</td>
+            <td>John Doe</td>
+            <td>john@example.com</td>
+            <td>2000-01-01</td>
+            <td>25</td>
+            <td>Male</td>
+            <td>1234567890</td>
+            <td>123 Street</td>
+            <td>Tamil Nadu</td>
+            <td>Chennai</td>
+            <td>Place</td>
+            <td>BCA</td>
+            <td>
+              <button class="action-btn edit" title="Edit">
+                <img src="edit.png" alt="edit">
+              </button>
+              <button class="action-btn delete" title="Delete">
+                <img src="delete.png" alt="delete">
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
